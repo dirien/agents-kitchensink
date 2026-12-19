@@ -1,0 +1,18 @@
+{
+  "id": "research-subagent",
+  "description": "Research goes through the researcher subagent, which searches the docs.",
+  "threads": {"team": {"type": "shared"}},
+  "turns": [
+    {
+      "thread": "team",
+      "sender": "alice",
+      "text": "research tracing",
+      "expect": {
+        "final_contains": ["span"],
+        "tool_sequence": ["task", "search_docs"],
+        "max_steps": 8,
+        "judge_criteria": "Explains that tracing records model calls, tool calls, and subagent steps."
+      }
+    }
+  ]
+}

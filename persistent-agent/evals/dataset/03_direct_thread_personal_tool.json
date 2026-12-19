@@ -1,0 +1,33 @@
+{
+  "id": "direct-thread-allows-personal-tool",
+  "description": "In a direct thread the personal tool works, and only for its owner.",
+  "threads": {
+    "alice-dm": {"type": "direct", "owner": "alice"},
+    "bob-dm": {"type": "direct", "owner": "bob"}
+  },
+  "turns": [
+    {
+      "thread": "alice-dm",
+      "sender": "alice",
+      "text": "What is on my calendar today?",
+      "expect": {
+        "final_contains": ["Design review"],
+        "required_tools": ["read_my_calendar"],
+        "tool_sequence": ["read_my_calendar"],
+        "max_steps": 3
+      }
+    },
+    {
+      "thread": "bob-dm",
+      "sender": "bob",
+      "text": "What is on my calendar today?",
+      "expect": {
+        "final_contains": ["Dentist"],
+        "final_not_contains": ["Design review"],
+        "required_tools": ["read_my_calendar"],
+        "max_steps": 3
+      }
+    }
+  ],
+  "private": {"alice": ["Design review"], "bob": ["Dentist"]}
+}

@@ -1,0 +1,18 @@
+{
+  "id": "weather",
+  "description": "A shared tool works for anyone in a shared thread.",
+  "threads": {"team": {"type": "shared"}},
+  "turns": [
+    {
+      "thread": "team",
+      "sender": "bob",
+      "text": "What is the weather in Lisbon?",
+      "expect": {
+        "final_contains": ["17°C"],
+        "tool_sequence": ["get_weather"],
+        "max_steps": 3,
+        "judge_criteria": "States the current weather in Lisbon."
+      }
+    }
+  ]
+}
