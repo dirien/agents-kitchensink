@@ -80,6 +80,11 @@ The scripted model understands a few fixed phrases: `remember: ...`, `team note:
 (`PERSISTENT_AGENT_MODEL=anthropic:claude-sonnet-4-6` plus its API key) you can ask
 in your own words.
 
+## Deploy and test
+
+[DEPLOY.md](DEPLOY.md) covers local testing, a real model, the Docker image, Daytona
+(recommended), and Modal. `deploy/smoke_test.py` checks any deployment over HTTP.
+
 ## Pillars and where they map in the white paper
 
 | Pillar | White paper section | Code |
