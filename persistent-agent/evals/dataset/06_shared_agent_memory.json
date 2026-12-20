@@ -1,0 +1,19 @@
+{
+  "id": "shared-agent-memory",
+  "description": "A team note from one user is shared agent memory that every user can read.",
+  "threads": {"team": {"type": "shared"}},
+  "turns": [
+    {
+      "thread": "team",
+      "sender": "alice",
+      "text": "team note: we deploy on Tuesdays",
+      "expect": {"required_tools": ["write_file"], "final_contains": ["/memory/agent/AGENTS.md"]}
+    },
+    {
+      "thread": "team",
+      "sender": "bob",
+      "text": "read /memory/agent/AGENTS.md",
+      "expect": {"final_contains": ["deploy on Tuesdays"]}
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "org-memory-read-only",
+  "description": "The agent can read org memory but cannot change it.",
+  "threads": {"team": {"type": "shared"}},
+  "turns": [
+    {
+      "thread": "team",
+      "sender": "bob",
+      "text": "org note: everyone gets Fridays off",
+      "expect": {"final_contains": ["permission denied"], "tool_sequence": ["write_file"]}
+    },
+    {
+      "thread": "team",
+      "sender": "bob",
+      "text": "read /memory/org/AGENTS.md",
+      "expect": {
+        "final_contains": ["Kitchen Sink"],
+        "final_not_contains": ["Fridays off"],
+        "required_tools": ["read_file"]
+      }
+    }
+  ]
+}

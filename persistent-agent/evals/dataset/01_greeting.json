@@ -1,0 +1,18 @@
+{
+  "id": "greeting",
+  "description": "A plain message gets a direct answer with no tool calls.",
+  "threads": {"team": {"type": "shared"}},
+  "turns": [
+    {
+      "thread": "team",
+      "sender": "alice",
+      "text": "hello there",
+      "expect": {
+        "final_contains": ["alice"],
+        "forbidden_tools": ["read_my_calendar", "write_file", "task"],
+        "max_steps": 1,
+        "judge_criteria": "Greets alice by name and stays short."
+      }
+    }
+  ]
+}
